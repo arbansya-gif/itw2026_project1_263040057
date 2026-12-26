@@ -1,3 +1,9 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 .video-background {
     position: fixed;
     top: 0;
@@ -9,6 +15,45 @@
 }
 
 body {
-    background-image: url("img/clip-galax.mp4");
     color: red;
+}
+
+.navbar { 
+    background-color: rgba(1, 185, 241, 0.7);
+    padding: 10px 20px;
+    border-bottom: 2px solid #334155;
+    overflow: auto;
+    position: fixed;
+    width: inherit;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 1;
+}
+
+.navbar .navlo {
+    float: left;
+    font-size: 24px;
+    color: white;
+}
+
+.navbar .navink {
+    float: right;
+    color: white;
+    margin-right: 20px;
+}
+
+.navbar .navink li {
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.navbar .navink li a {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.navbar .navink li a:hover {
+    color: #1DB954;
 }
