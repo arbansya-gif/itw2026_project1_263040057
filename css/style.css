@@ -23,7 +23,7 @@
                         /*image*/
 
 .video-background {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
@@ -36,7 +36,8 @@
 
 body {
     color: var(--warna-teks);
-    background: none;
+    background-color: var(--warna-obsidian);
+    overflow: scroll;
 }
 
 
@@ -46,13 +47,13 @@ body {
     background-color: var(--warna-navy);
     padding: 10px 20px;
     border-bottom: 2px solid var(--warna-orange);
-    overflow: auto;
     position: fixed;
-    width: inherit;
+    width: 100%;
     left: 0;
     right: 0;
     top: 0;
     z-index: 1;
+    letter-spacing: 1px;
 }
 
 .navbar .navlo {
@@ -69,6 +70,7 @@ body {
 .navbar .navink li {
     display: inline-block;
     margin-left: 20px;
+
 }
 
 .navbar .navink li a {
@@ -77,6 +79,8 @@ body {
     font-size: 24px;
     color: var(--warna-cyan);
     text-decoration: none;
+    position: relative;
+    width: 100%;
 }
 
 .navbar .navink li a:hover {
@@ -118,20 +122,23 @@ body {
     font-size: 24px;
 }
 
-
                             /*main-home-style*/
 
 #utama .satu {
     border: solid 0px;
-    box-shadow: 0px 10px 10px var(--warna-orangeshadow);
+    box-shadow: -10px -10px 10px var(--warna-orangeshadow);
     border: 1px solid var(--warna-cyangelap);
     width: auto;
     height: auto;
-    margin: 80px 200px 40px ;
+    margin: 80px 400px 20px 40px ;
     overflow: hidden;
     padding: 20px;
     border-radius: 50px;
     background-color: var(--warna-navy);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    flex: 1;
 }
 
 #utama .satu .pr1 {
@@ -149,11 +156,19 @@ body {
 }
 
 #utama .satu .gambar-utama {
-    float: right;
-    width: 500px;
-    margin: 20px;
+    width: 100%;
+    max-width: 400px;
+    margin: 20px auto 20px;
     border-radius: 50px;
     object-fit: contain;
+    box-shadow: 5px -5px var(--warna-orangeshadow);
+    border: 0.5px solid var(--warna-cyan);
+    order: 2;
+}
+
+#utama .satu .box1 {
+    flex: 1;
+    order: 1;
 }
 
 #utama .satu .genre {
@@ -163,3 +178,169 @@ body {
     display: inline-block;
     color: var(--warna-cyan);
 }
+
+                /*bagian about*/
+
+#utama .dua {
+    box-shadow: 10px 10px 10px var(--warna-orangeshadow);
+    border: 1px solid var(--warna-cyangelap);
+    width: auto;
+    height: auto;
+    margin: 20px 40px 40px 400px;
+    overflow: auto;
+    padding: 20px;
+    border-radius: 50px;
+    background-color: var(--warna-navy);
+    position: relative;
+}
+
+#utama .dua .pd1 {
+    width: auto;
+    margin-bottom: 10px;
+}
+
+#utama .dua .gambar-kedua {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin: 10px 10px 20px;
+    border-radius: 50px;
+    object-fit: contain;
+    box-shadow: -5px 5px var(--warna-orangeshadow);
+    border: 0.5px solid var(--warna-cyan);
+    float: left;
+    display: block;
+}
+
+#utama .dua .h1 {
+    background-color: var(--warna-cyan);
+    width: auto;
+    margin-left: 10px;
+    border-radius: 30px;
+    overflow: hidden;
+    padding: 10px;
+}
+
+#utama .dua .h1 p {
+    width: auto;
+}
+
+#utama .dua .h2 {
+    background-color: var(--warna-cyangelap);
+    overflow: hidden;
+    width: auto;
+    max-width: 33.3%;
+}
+
+
+#utama .dua .h3 {
+    background-color: var(--warna-navy);
+    overflow: hidden;
+    width: auto;
+    max-width: 33.3%;
+}
+
+#utama .dua .box2 {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        padding: 8px 10px;
+    }
+
+    .navbar .navlo {
+        display: none;
+    }
+
+    .navbar .navink {
+        float: none;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0;
+    }
+
+    .navbar .navink li {
+        margin: 4px 7px;
+    }
+
+    .navbar .navink li a {
+        font-size: 13px;
+    }
+
+    #utama .satu,
+    #utama .dua {
+        width: auto;
+        margin: 100px 12px 20px;
+        padding: 15px;
+        border-radius: 25px;
+    }
+
+    #utama .dua {
+        margin-top: 20px;
+    }
+
+    #utama .satu {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #utama .satu .box1,
+    #utama .dua .box2 {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #utama .satu h1 {
+        font-size: 28px;
+    }
+
+    #utama .satu .pr1,
+    #utama .satu .pr2 {
+        font-size: 16px;
+    }
+
+    #utama .satu .gambar-utama,
+    #utama .dua .gambar-kedua {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px 0 15px;
+        border-radius: 25px;
+    }
+
+    #utama .satu .gambar-utama {
+        order: 1;
+    }
+
+    #utama .satu .box1 {
+        order: 2;
+    }
+
+    #utama .dua .gambar-kedua {
+        float: none;
+    }
+
+    #utama .dua .h1,
+    #utama .dua .h2,
+    #utama .dua .h3 {
+        width: 100%;
+        float: none;
+        margin: 10px 0;
+        border-radius: 15px;
+    }
+
+    #utama .dua .h2 p,
+    #utama .dua .h3 p {
+        float: none;
+    }
+}
+
+
+
+
+
