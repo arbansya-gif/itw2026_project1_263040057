@@ -12,6 +12,7 @@
                         /* teks */
     --warna-teks: #F4F4F5;
     --warna-teks2: #CBD5E1;
+    --warna-netral: black;
 }
 
 * {
@@ -36,7 +37,7 @@
 
 body {
     color: var(--warna-teks);
-    background-color: var(--warna-obsidian);
+    background-color: black;
     overflow: scroll;
 }
 
@@ -64,7 +65,9 @@ body {
 
 .navbar .navink {
     float: right;
+    list-style: none;
     margin-right: 20px;
+    margin-top: 5px;
 }
 
 .navbar .navink li {
@@ -80,12 +83,22 @@ body {
     color: var(--warna-cyan);
     text-decoration: none;
     position: relative;
-    width: 100%;
 }
 
-.navbar .navink li a:hover {
-    color: var(--warna-orangeshadow);
+.navbar .navink li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #3b82f6;
+      transition: 
+        width 0.3s;
+    }
 
+.navbar .navink li a:hover::after {
+    width: 100%;
 }
 
 .kotak1 {
@@ -100,7 +113,7 @@ body {
     padding: 10px 20px;
     margin-top: -40px ;
     animation: 
-        naikturun 1.5s ease-in-out forwards;
+        naikturun 2s ease-in-out forwards;
 }
 
 @keyframes naikturun {
@@ -138,45 +151,71 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    flex: 1;
-}
-
-#utama .satu .pr1 {
-    font-size: 20px;
-    color: var(--warna-cyan);
-}
-
-#utama .satu .pr2 {
-    font-size: 20px;
-    color: var(--warna-teks2);
-}
-
-#utama .satu h1 {
-    font-size: 40px;
 }
 
 #utama .satu .gambar-utama {
     width: 100%;
     max-width: 400px;
-    margin: 20px auto 20px;
+    margin: 10px 0px 10px auto;
     border-radius: 50px;
     object-fit: contain;
     box-shadow: 5px -5px var(--warna-orangeshadow);
     border: 0.5px solid var(--warna-cyan);
     order: 2;
+    position: relative;
 }
 
-#utama .satu .box1 {
-    flex: 1;
-    order: 1;
+#utama .satu .pr1 {
+    font-size: 24px;
+    color: var(--warna-cyan);
+    margin-bottom: 10px;
+}
+
+#utama .satu .pr2 {
+    font-size: 20px;
+    color: var(--warna-teks2);
+    margin-bottom: 5px;
+}
+
+#utama .satu h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
 }
 
 #utama .satu .genre {
-    position: relative;
-    text-align: center;
     color: var(--warna-teks);
-    display: inline-block;
-    color: var(--warna-cyan);
+    font-size: 24px;
+    list-style: none;
+    margin: auto auto 0px;
+    display: flex;
+    gap: 100px;
+    padding: 24;
+    list-style: none;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#utama .satu .genre .tag {
+    flex: 1;
+    background-color: var(--warna-cyan);
+    border-radius: 999px;
+    padding: 8px 10px;
+    text-align: center;
+    border: 0.5px solid var(--warna-ungu);
+    box-shadow: -5px -2px 0.22px var(--warna-orangeshadow);
+    cursor: pointer;
+}
+
+#utama .satu .genre .tag:hover {
+    box-shadow: -10px -4px 0.22px var(--warna-orangeshadow),
+    0px 10px 20px var(--warna-ungu);
+}
+
+#utama .satu .box1 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
                 /*bagian about*/
@@ -197,12 +236,13 @@ body {
 #utama .dua .pd1 {
     width: auto;
     margin-bottom: 10px;
+    margin-left: 20px;
 }
 
 #utama .dua .gambar-kedua {
     position: relative;
     width: 100%;
-    max-width: 350px;
+    max-width: 25%;
     margin: 10px 10px 20px;
     border-radius: 50px;
     object-fit: contain;
@@ -212,37 +252,116 @@ body {
     display: block;
 }
 
-#utama .dua .h1 {
-    background-color: var(--warna-cyan);
+#utama .dua .box2 {
+    display: flow-root;
     width: auto;
-    margin-left: 10px;
-    border-radius: 30px;
+    margin: auto;
+}
+
+#utama .dua .box2 .h1 {
+    background-color: var(--warna-teks2);
+    width: auto;
+    margin: 0px 0px 20px 0px;
+    border-radius: 15px;
     overflow: hidden;
     padding: 10px;
+    position: relative;
+    box-shadow: 5px 5px var(--warna-orangeshadow);
 }
 
-#utama .dua .h1 p {
-    width: auto;
+#utama .dua .box2 .h1 span {
+    position: absolute;
+    top: -10px;
+    right: 0px;
+    font-size: 50px;
+    box-shadow: 0px 5px 10px var(--warna-obsidian);
+    background-color: var(--warna-teks2);
+    border-radius: 15px;
+    
 }
 
-#utama .dua .h2 {
+#utama .dua .box2 .h1 h3 {
+    color: var(--warna-cyangelap);
+    font-size: 24px;
+}
+
+#utama .dua .box2 .h1 h2 {
+    color: var(--warna-netral);
+    font-size: 40px;
+    font-weight: bold;
+}
+
+#utama .dua .box2 .h1 p {
+    color: var(--warna-obsidian);    
+    font-size: 20px;
+}
+
+#utama .dua .box2 .h2 {
     background-color: var(--warna-cyangelap);
     overflow: hidden;
-    width: auto;
-    max-width: 33.3%;
+    margin-right: 20px;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 2px 5px var(--warna-orangeshadow);
+}
+
+#utama .dua .box2 .h2 h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--warna-orange);
+}
+
+#utama .dua .box2 .h2,
+#utama .dua .box2 .h3 {
+    float: left;
+    width: calc(50% - 10px);
+    max-width: none;
+    height: auto;
+    box-sizing: border-box;
 }
 
 
-#utama .dua .h3 {
-    background-color: var(--warna-navy);
-    overflow: hidden;
-    width: auto;
-    max-width: 33.3%;
-}
 
-#utama .dua .box2 {
+#utama .dua .box2 .h2 .genre2 {
+    color: var(--warna-teks);
+    font-size: 25px;
+    list-style: none;
+    margin: auto auto 0px;
+    display: flex;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+    flex-wrap: wrap;
     width: 100%;
+    box-sizing: border-box;
 }
+
+#utama .dua .box2 .h2 .genre2 .tag2 {
+    flex: 0 0 auto;
+    height: auto;
+    background-color: var(--warna-cyan);
+    border-radius: 999px;
+    padding: 8px 10px;
+    text-align: center;
+    border: 0.5px solid var(--warna-ungu);
+    cursor: default;
+    box-sizing: border-box;
+    color: var(--warna-teks);
+}
+
+#utama .dua .box2 .h3 {
+    background-color: blue;
+    overflow: hidden;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 5px 2px 0.22px var(--warna-orangeshadow);
+}
+
+#utama .dua .box2 .h3 h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
 
 @media (max-width: 768px) {
     body {
