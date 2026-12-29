@@ -20,4 +20,4 @@
 | 2026-12-29 | Gemini | rumus svg | rumus dan hasil perhitungan svg |
 
 ## Bonus yang diklaim (lihat Bagian 8)
-- Dark mode: css/style.css, baris 120–160
+- 
