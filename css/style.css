@@ -73,7 +73,6 @@ body {
 .navbar .navink li {
     display: inline-block;
     margin-left: 20px;
-
 }
 
 .navbar .navink li a {
@@ -104,7 +103,7 @@ body {
 .kotak1 {
     text-align: center;
     background-color: var(--warna-navy);
-    position: absolute;
+    position: fixed;
     width: inherit;
     left: 0;
     right: 0;
@@ -378,6 +377,17 @@ img {
 
                         /*bagian skills*/
 
+
+#skills h3 {
+width: fit-content;
+margin: 0 auto 20px;
+border-bottom: 6px solid var(--warna-orangegelap);
+font-size: 40px;
+text-align: center;
+margin-top: 100px;
+z-index: 5;
+}
+
 #utama .kartu {
     max-width: 1000px;
     margin: 80px auto;
@@ -386,6 +396,7 @@ img {
     gap: 30px;
     display: flex;
 }
+
 
 .area {
     display: inline-block;
@@ -425,8 +436,9 @@ img {
   line-height: 1;
   font-size: 36px;
   font-weight: bold;
-  color: #F4F4F5;
+  color: var(--warna-teks);
   cursor: default;
+  margin-top: 100px;
 }
 
 .lingkar {
@@ -490,7 +502,6 @@ img {
     stroke: var(--warna-cyan);
         /*Keliling lingkaran = 2 * pi * r(r=50) = 314 (rumusnya dari gogle pak:)*/
     stroke-dasharray: 314;
-    stroke-dashoffset: var(--offset);
     filter: drop-shadow(0 0 6px var(--warna-cyan));
     animation:
         fill-ring 1.4s ease-out forwards;
@@ -508,7 +519,7 @@ img {
     }
 }
 
-                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak :)*/
+                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak */
 .html {
     --target: 47.12;            /*85%*/
 }
@@ -521,6 +532,84 @@ img {
     --target: 311.01;            /*1%*/
 }
 
+
+                /*bagian project*/
+main .gallery {
+    text-align: center;
+}
+
+main .gallery h3 {
+    width: fit-content;
+    margin: 0 auto 20px;
+    border-bottom: 6px solid var(--warna-orangegelap);
+    font-size: 40px;
+    text-align: center;
+}
+
+main .gallery .video-item {
+    display: inline-block;
+    width: 23%;
+    margin: 1%;
+    background-color: var(--warna-navy);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--warna-cyangelap);
+    text-align: left;
+    transition: 0.3s;
+}
+
+main .gallery .video-item:hover {
+    box-shadow: 0 10px 20px var(--warna-orangeshadow);
+    transform: translateY(-5px);
+    cursor: pointer;
+}
+
+main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+    opacity: 0.5;
+    filter: grayscale(80%);
+}
+
+main .gallery .video-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+main .gallery .video-item .video-info {
+    padding: 15px;
+}
+
+main .gallery .video-item .video-info h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+main .gallery .video-item .video-info p {
+    font-size: 11px;
+    color: var(--warna-teks);
+}
+
+                    /*smooth scroll*/
+    html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+}
+
+#awal {
+    scroll-margin-top: 9999px;
+}
+
+#tentang {
+    scroll-margin-top: 9999px;
+}
+
+#skills {
+    scroll-margin-top: 120px;
+}
+
+#karya {
+    scroll-margin-top: 100px;
+}
 
 
             /*code tambahan supaya dapat responsif diukuran kecil maupun hp*/
