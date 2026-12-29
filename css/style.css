@@ -198,18 +198,22 @@ body {
 
 #utama .satu .genre .tag {
     flex: 1;
-    background-color: var(--warna-cyan);
+    background-color: var(--warna-cyangelap);
     border-radius: 999px;
     padding: 8px 10px;
     text-align: center;
     border: 0.5px solid var(--warna-ungu);
     box-shadow: -5px -2px 0.22px var(--warna-orangeshadow);
     cursor: pointer;
+    transition: 
+        transform 0.5s ease,
+        box-shadow 0.5s ease;
 }
 
 #utama .satu .genre .tag:hover {
-    box-shadow: -10px -4px 0.22px var(--warna-orangeshadow),
+    box-shadow: -10px -4px 5px var(--warna-orangeshadow),
     0px 10px 20px var(--warna-ungu);
+    transform: translateY(-6px);
 }
 
 #utama .satu .box1 {
@@ -219,13 +223,12 @@ body {
 }
 
                 /*bagian about*/
-
 #utama .dua {
     box-shadow: 10px 10px 10px var(--warna-orangeshadow);
     border: 1px solid var(--warna-cyangelap);
     width: auto;
     height: auto;
-    margin: 20px 40px 40px 400px;
+    margin: 40px 40px 40px 400px;
     overflow: auto;
     padding: 20px;
     border-radius: 50px;
@@ -277,7 +280,7 @@ body {
     box-shadow: 0px 5px 10px var(--warna-obsidian);
     background-color: var(--warna-teks2);
     border-radius: 15px;
-    
+    cursor: default;
 }
 
 #utama .dua .box2 .h1 h3 {
@@ -346,11 +349,11 @@ body {
     border: 0.5px solid var(--warna-ungu);
     cursor: default;
     box-sizing: border-box;
-    color: var(--warna-teks);
+    color: var(--warna-obsidian);
 }
 
 #utama .dua .box2 .h3 {
-    background-color: blue;
+    background-color: var(--warna-cyangelap);
     overflow: hidden;
     padding: 10px;
     border-radius: 15px;
@@ -359,9 +362,168 @@ body {
 
 #utama .dua .box2 .h3 h3 {
     margin-bottom: 10px;
+    font-size: 24px;
+    color: var(--warna-teks);
+}
+
+#utama .dua .box2 .h3 p {
+    color: var(--warna-teks2);
     font-size: 20px;
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+                        /*bagian skills*/
+
+#utama .kartu {
+    max-width: 1000px;
+    margin: 80px auto;
+    text-align: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    display: flex;
+}
+
+.area {
+    display: inline-block;
+    box-sizing: border-box;
+    width: calc(33.333% - 24px);
+    min-width: 300px;
+    margin: 0;
+    padding: 32px 24px;
+    font-size: 16px;
+    text-align: center;
+    background-color: var(--warna-navy);
+    border: 1px solid var(--warna-cyangelap);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px var(--warna-obsidian);
+    transition: 
+        transform 0.5s ease, 
+        border-color 0.5s ease, 
+        box-shadow 0.5s ease;
+}
+
+.area:hover {
+    transform: translateY(-6px);
+    border-color: var(--warna-orangegelap);
+    box-shadow:
+        0 14px 30px var(--warna-ungu),
+        0 6px 15px var(--warna-orangeshadow);
+}
+
+.area p {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: var(--warna-cyan);
+    cursor: default;
+}
+
+.area .isian {
+  line-height: 1;
+  font-size: 36px;
+  font-weight: bold;
+  color: #F4F4F5;
+  cursor: default;
+}
+
+.lingkar {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 20px;
+}
+
+.lingkar .bintang {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px dashed var(--warna-orangeshadow);
+    animation: 
+        bintang 10s linear infinite;
+    pointer-events: none;
+    transition: 
+        border-color 0.3s ease;
+}
+
+@keyframes bintang {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.area:hover .lingkar .bintang {
+    border-color: var(--warna-orange);
+    animation-duration: 5s;
+}
+
+.tengah {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 132px;
+    height: 132px;
+    animation: none;
+    transform: translate(-50%, -50%) rotate(-90deg)
+}
+
+.laser1,
+.laser2 {
+    fill: none;
+    stroke-width: 9;
+}
+
+.laser1 {
+    stroke: var(--warna-obsidian);
+}
+
+.laser2 {
+    stroke: var(--warna-cyan);
+        /*Keliling lingkaran = 2 * pi * r(r=50) = 314 (rumusnya dari gogle pak:)*/
+    stroke-dasharray: 314;
+    stroke-dashoffset: var(--offset);
+    filter: drop-shadow(0 0 6px var(--warna-cyan));
+    animation:
+        fill-ring 1.4s ease-out forwards;
+    transition: 
+        stroke 0.3s ease,
+        filter 0.3s ease;
+}
+
+@keyframes fill-ring {
+    from {
+        stroke-dashoffset: 314;
+    }
+    to {
+        stroke-dashoffset: var(--target);
+    }
+}
+
+                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak :)*/
+.html {
+    --target: 47.12;            /*85%*/
+}
+
+.CSS {
+    --target: 62.83;            /*80%*/
+}
+
+.Javascript {   
+    --target: 311.01;            /*1%*/
+}
+
+
+
+            /*code tambahan supaya dapat responsif diukuran kecil maupun hp*/
 
 @media (max-width: 768px) {
     body {
@@ -369,6 +531,7 @@ body {
     }
 
     .navbar {
+        height: auto;
         padding: 8px 10px;
     }
 
@@ -379,9 +542,11 @@ body {
     .navbar .navink {
         float: none;
         display: flex;
-        justify-content: center;
+        justify-content: space-around;
         flex-wrap: wrap;
         margin: 0;
+        padding: 0;
+        width: 100%;
     }
 
     .navbar .navink li {
@@ -434,14 +599,27 @@ body {
 
     #utama .satu .gambar-utama {
         order: 1;
+        width: 100%;
+        max-width: 100%;
+        margin: 10px 0 15px;
     }
 
     #utama .satu .box1 {
         order: 2;
+        width: 100%;
     }
 
     #utama .dua .gambar-kedua {
+        width: 100%;
+        margin: 10px 0 15px;
         float: none;
+    }
+
+    #utama .dua .box2 .h2,
+    #utama .dua .box2 .h3 {
+        float: none;
+        width: 100%;
+        margin: 10px 0;
     }
 
     #utama .dua .h1,
@@ -451,11 +629,40 @@ body {
         float: none;
         margin: 10px 0;
         border-radius: 15px;
+        font-size: 10px;
     }
 
     #utama .dua .h2 p,
     #utama .dua .h3 p {
         float: none;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    #utama .satu .genre {
+        gap: 8px;
+    }
+
+    #utama .satu .genre .tag {
+        flex: 1 1 100%;
+    }
+    
+    #utama .kartu {
+        width: 100%;
+    }
+
+    .skill-card {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 20px;
+    }
+
+
+    .area {
+        display: block;
+        width: calc(100% - 24px);
+        max-width: 340px;
     }
 }
 
