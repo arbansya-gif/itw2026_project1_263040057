@@ -508,7 +508,7 @@ z-index: 5;
 
 .laser2 {
     stroke: var(--warna-cyan);
-        /*Keliling lingkaran = 2 * pi * r(r=50) = 314 (rumusnya dari gogle pak:)*/
+        /*Keliling lingkaran = 2 * pi * r(r=50) = 314 (rumusnya dari gogle pak)*/
     stroke-dasharray: 314;
     filter: drop-shadow(0 0 6px var(--warna-cyan));
     animation:
@@ -528,7 +528,7 @@ z-index: 5;
     }
 }
 
-                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak) */
+                    /*(314.16 * (1 - persen/100) (hasil perhitungannya dari google pak) */
 .html {
     --target: 47.12;            /*85%*/
 }
