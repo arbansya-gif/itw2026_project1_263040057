@@ -493,7 +493,7 @@ z-index: 5;
     width: 132px;
     height: 132px;
     animation: none;
-    transform: translate(-50%, -50%) rotate(-90deg)
+    transform: translate(-50%, -50%) rotate(-90deg);
 }
 
 .laser1,
@@ -518,6 +518,7 @@ z-index: 5;
         filter 0.3s ease;
 }
 
+
 @keyframes fill-ring {
     from {
         stroke-dashoffset: 314;
@@ -527,7 +528,7 @@ z-index: 5;
     }
 }
 
-                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak */
+                    /*(314.16 * (1 - persen/100) (hasilnya dari google pak) */
 .html {
     --target: 47.12;            /*85%*/
 }
@@ -653,7 +654,7 @@ footer a:hover {
 
             /*code tambahan supaya dapat responsif diukuran kecil maupun hp*/
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     body {
         overflow-x: hidden;
     }
